@@ -1,0 +1,109 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36" version="28.0.9">
+  <diagram name="Página-1" id="ToBNBGEPdD7deZEEnaw9">
+    <mxGraphModel dx="937" dy="1049" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="zr2_GC2InNBkBGW9g0oc-2" value="Consumo" style="whiteSpace=wrap;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="805" y="1460" width="240" height="144" as="geometry" />
+        </mxCell>
+        <mxCell id="zr2_GC2InNBkBGW9g0oc-3" value="" style="whiteSpace=wrap;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="473" y="620" width="670" height="144" as="geometry" />
+        </mxCell>
+        <mxCell id="zr2_GC2InNBkBGW9g0oc-4" value="Ingestão e Data Lake (Amazon S3)" style="whiteSpace=wrap;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="260" y="940" width="917" height="400" as="geometry" />
+        </mxCell>
+        <mxCell id="zr2_GC2InNBkBGW9g0oc-5" value="Fonte de Dados" style="whiteSpace=wrap;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="230" y="620" width="223" height="144" as="geometry" />
+        </mxCell>
+        <mxCell id="zr2_GC2InNBkBGW9g0oc-35" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="zr2_GC2InNBkBGW9g0oc-6" target="zr2_GC2InNBkBGW9g0oc-7">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="342" y="930" />
+              <mxPoint x="240" y="930" />
+              <mxPoint x="240" y="1100" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="zr2_GC2InNBkBGW9g0oc-6" value="Banco MySQL" style="whiteSpace=wrap;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="265" y="645" width="153" height="94" as="geometry" />
+        </mxCell>
+        <mxCell id="zr2_GC2InNBkBGW9g0oc-25" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="zr2_GC2InNBkBGW9g0oc-7" target="zr2_GC2InNBkBGW9g0oc-8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zr2_GC2InNBkBGW9g0oc-7" value="Camada Bronze&#xa;Dados Brutos e Imutáveis&#xa;Formato: Parquet" style="rounded=1;arcSize=20;strokeWidth=2;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="342" y="1049" width="210" height="102" as="geometry" />
+        </mxCell>
+        <mxCell id="zr2_GC2InNBkBGW9g0oc-26" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="zr2_GC2InNBkBGW9g0oc-8" target="zr2_GC2InNBkBGW9g0oc-9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zr2_GC2InNBkBGW9g0oc-8" value="Camada Silver&#xa;Dados Limpos e Consolidados&#xa;Formato: Parquet" style="rounded=1;arcSize=20;strokeWidth=2;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="610" y="1048" width="230" height="103" as="geometry" />
+        </mxCell>
+        <mxCell id="zr2_GC2InNBkBGW9g0oc-9" value="Camada Gold&#xa;Dados Agregados para Negócio&#xa;Formato: Parquet" style="rounded=1;arcSize=20;strokeWidth=2;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="900" y="1050" width="230" height="101" as="geometry" />
+        </mxCell>
+        <mxCell id="zr2_GC2InNBkBGW9g0oc-29" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="zr2_GC2InNBkBGW9g0oc-10" target="zr2_GC2InNBkBGW9g0oc-8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zr2_GC2InNBkBGW9g0oc-41" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="zr2_GC2InNBkBGW9g0oc-10" target="zr2_GC2InNBkBGW9g0oc-7">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="754" y="790" />
+              <mxPoint x="447" y="790" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="zr2_GC2InNBkBGW9g0oc-10" value="AWS Glue" style="whiteSpace=wrap;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="690" y="645" width="127" height="94" as="geometry" />
+        </mxCell>
+        <mxCell id="zr2_GC2InNBkBGW9g0oc-12" value="Amazon Athena" style="whiteSpace=wrap;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="840" y="1485" width="170" height="94" as="geometry" />
+        </mxCell>
+        <mxCell id="zr2_GC2InNBkBGW9g0oc-22" value="Consultas SQL" style="curved=1;startArrow=none;endArrow=block;exitX=0.5;exitY=1;entryX=0.5;entryY=0;rounded=0;" edge="1" parent="1" source="zr2_GC2InNBkBGW9g0oc-9" target="zr2_GC2InNBkBGW9g0oc-12">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="zr2_GC2InNBkBGW9g0oc-23" value="Processamento&amp;nbsp;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="680" y="590" width="235" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="zr2_GC2InNBkBGW9g0oc-28" value="Processa" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="691.5" y="860" width="60" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="zr2_GC2InNBkBGW9g0oc-30" value="Processa" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="870" y="760" width="60" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="zr2_GC2InNBkBGW9g0oc-32" value="Processa" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="495" y="764" width="60" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="zr2_GC2InNBkBGW9g0oc-36" value="CDC&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;&amp;nbsp;AWS DMS&lt;/span&gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="245" y="817" width="100" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="zr2_GC2InNBkBGW9g0oc-37" value="ETL Job" style="text;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="843" y="1077" width="72" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="zr2_GC2InNBkBGW9g0oc-38" value="ETL Job" style="text;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="555" y="1078" width="72" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="zr2_GC2InNBkBGW9g0oc-39" value="" style="rounded=0;whiteSpace=wrap;html=1;glass=0;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="305" y="990" width="840" height="227" as="geometry" />
+        </mxCell>
+        <mxCell id="zr2_GC2InNBkBGW9g0oc-40" value="&lt;b&gt;&lt;font style=&quot;color: light-dark(rgb(0, 0, 0), rgb(26, 255, 68));&quot;&gt;AWS Lake Formation&lt;/font&gt;&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="260" y="940" width="130" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="zr2_GC2InNBkBGW9g0oc-42" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.53;entryY=0.01;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="zr2_GC2InNBkBGW9g0oc-10" target="zr2_GC2InNBkBGW9g0oc-9">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="754" y="790" />
+              <mxPoint x="1022" y="790" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="zr2_GC2InNBkBGW9g0oc-45" value="&lt;b&gt;&lt;font style=&quot;color: light-dark(rgb(0, 0, 0), rgb(26, 255, 68));&quot;&gt;Glue Data Catalog&lt;/font&gt;&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="305" y="990" width="130" height="30" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

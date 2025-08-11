@@ -1,0 +1,197 @@
+2025-08-11 03:35:16 INFO  CoarseGrainedExecutorBackend:2611 - Started daemon with process name: 239@233631f78a53
+2025-08-11 03:35:16 INFO  SignalUtils:54 - Registered signal handler for TERM
+2025-08-11 03:35:16 INFO  SignalUtils:54 - Registered signal handler for HUP
+2025-08-11 03:35:16 INFO  SignalUtils:54 - Registered signal handler for INT
+2025-08-11 03:35:17 INFO  SecurityManager:54 - Changing view acls to: root
+2025-08-11 03:35:17 INFO  SecurityManager:54 - Changing modify acls to: root
+2025-08-11 03:35:17 INFO  SecurityManager:54 - Changing view acls groups to: 
+2025-08-11 03:35:17 INFO  SecurityManager:54 - Changing modify acls groups to: 
+2025-08-11 03:35:17 INFO  SecurityManager:54 - SecurityManager: authentication disabled; ui acls disabled; users  with view permissions: Set(root); groups with view permissions: Set(); users  with modify permissions: Set(root); groups with modify permissions: Set()
+2025-08-11 03:35:17 INFO  TransportClientFactory:267 - Successfully created connection to jupyter-notebook/172.19.0.3:36203 after 87 ms (0 ms spent in bootstraps)
+2025-08-11 03:35:17 INFO  SecurityManager:54 - Changing view acls to: root
+2025-08-11 03:35:17 INFO  SecurityManager:54 - Changing modify acls to: root
+2025-08-11 03:35:17 INFO  SecurityManager:54 - Changing view acls groups to: 
+2025-08-11 03:35:17 INFO  SecurityManager:54 - Changing modify acls groups to: 
+2025-08-11 03:35:17 INFO  SecurityManager:54 - SecurityManager: authentication disabled; ui acls disabled; users  with view permissions: Set(root); groups with view permissions: Set(); users  with modify permissions: Set(root); groups with modify permissions: Set()
+2025-08-11 03:35:17 INFO  TransportClientFactory:267 - Successfully created connection to jupyter-notebook/172.19.0.3:36203 after 1 ms (0 ms spent in bootstraps)
+2025-08-11 03:35:17 INFO  DiskBlockManager:54 - Created local directory at /data/spark-tmp/spark-1c9859a0-7b04-4172-983f-3a9978e99a9c/executor-9200db29-8ad8-420c-8977-7da14f22b664/blockmgr-6ef025a3-53d5-47d3-9c03-ce4947281a00
+2025-08-11 03:35:17 INFO  MemoryStore:54 - MemoryStore started with capacity 2004.6 MB
+2025-08-11 03:35:17 INFO  CoarseGrainedExecutorBackend:54 - Connecting to driver: spark://CoarseGrainedScheduler@jupyter-notebook:36203
+2025-08-11 03:35:17 INFO  WorkerWatcher:54 - Connecting to worker spark://Worker@172.19.0.4:45853
+2025-08-11 03:35:17 INFO  TransportClientFactory:267 - Successfully created connection to /172.19.0.4:45853 after 0 ms (0 ms spent in bootstraps)
+2025-08-11 03:35:17 INFO  WorkerWatcher:54 - Successfully connected to spark://Worker@172.19.0.4:45853
+2025-08-11 03:35:17 INFO  CoarseGrainedExecutorBackend:54 - Successfully registered with driver
+2025-08-11 03:35:17 INFO  Executor:54 - Starting executor ID 0 on host 172.19.0.4
+2025-08-11 03:35:17 INFO  Utils:54 - Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 33207.
+2025-08-11 03:35:17 INFO  NettyBlockTransferService:54 - Server created on 172.19.0.4:33207
+2025-08-11 03:35:17 INFO  BlockManager:54 - Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+2025-08-11 03:35:17 INFO  BlockManagerMaster:54 - Registering BlockManager BlockManagerId(0, 172.19.0.4, 33207, None)
+2025-08-11 03:35:17 INFO  BlockManagerMaster:54 - Registered BlockManager BlockManagerId(0, 172.19.0.4, 33207, None)
+2025-08-11 03:35:17 INFO  BlockManager:54 - Initialized BlockManager: BlockManagerId(0, 172.19.0.4, 33207, None)
+2025-08-11 03:35:17 INFO  CoarseGrainedExecutorBackend:54 - Got assigned task 0
+2025-08-11 03:35:17 INFO  Executor:54 - Running task 0.0 in stage 0.0 (TID 0)
+2025-08-11 03:35:17 INFO  Executor:54 - Fetching spark://jupyter-notebook:36203/files/script_data_quality.py with timestamp 1754883314949
+2025-08-11 03:35:17 INFO  TransportClientFactory:267 - Successfully created connection to jupyter-notebook/172.19.0.3:36203 after 1 ms (0 ms spent in bootstraps)
+2025-08-11 03:35:17 INFO  Utils:54 - Fetching spark://jupyter-notebook:36203/files/script_data_quality.py to /data/spark-tmp/spark-1c9859a0-7b04-4172-983f-3a9978e99a9c/executor-9200db29-8ad8-420c-8977-7da14f22b664/spark-2558730b-b9cb-403a-815b-ff570b2a5a89/fetchFileTemp3475116593692160418.tmp
+2025-08-11 03:35:17 INFO  Utils:54 - Copying /data/spark-tmp/spark-1c9859a0-7b04-4172-983f-3a9978e99a9c/executor-9200db29-8ad8-420c-8977-7da14f22b664/spark-2558730b-b9cb-403a-815b-ff570b2a5a89/2470013921754883314949_cache to /data/spark-work/app-20250811033515-0003/0/./script_data_quality.py
+2025-08-11 03:35:18 INFO  TorrentBroadcast:54 - Started reading broadcast variable 0
+2025-08-11 03:35:18 INFO  TransportClientFactory:267 - Successfully created connection to jupyter-notebook/172.19.0.3:38947 after 2 ms (0 ms spent in bootstraps)
+2025-08-11 03:35:18 INFO  MemoryStore:54 - Block broadcast_0_piece0 stored as bytes in memory (estimated size 30.7 KB, free 2004.6 MB)
+2025-08-11 03:35:18 INFO  TorrentBroadcast:54 - Reading broadcast variable 0 took 198 ms
+2025-08-11 03:35:18 INFO  MemoryStore:54 - Block broadcast_0 stored as values in memory (estimated size 84.6 KB, free 2004.5 MB)
+2025-08-11 03:35:18 INFO  Executor:54 - Finished task 0.0 in stage 0.0 (TID 0). 1403 bytes result sent to driver
+2025-08-11 03:35:23 INFO  CoarseGrainedExecutorBackend:54 - Got assigned task 8
+2025-08-11 03:35:23 INFO  CoarseGrainedExecutorBackend:54 - Got assigned task 9
+2025-08-11 03:35:23 INFO  Executor:54 - Running task 24.0 in stage 6.0 (TID 8)
+2025-08-11 03:35:23 INFO  Executor:54 - Running task 25.0 in stage 6.0 (TID 9)
+2025-08-11 03:35:24 INFO  MapOutputTrackerWorker:54 - Updating epoch to 3 and clearing cache
+2025-08-11 03:35:24 INFO  TorrentBroadcast:54 - Started reading broadcast variable 9
+2025-08-11 03:35:24 INFO  MemoryStore:54 - Block broadcast_9_piece0 stored as bytes in memory (estimated size 10.7 KB, free 2004.5 MB)
+2025-08-11 03:35:24 INFO  TorrentBroadcast:54 - Reading broadcast variable 9 took 23 ms
+2025-08-11 03:35:24 INFO  MemoryStore:54 - Block broadcast_9 stored as values in memory (estimated size 23.2 KB, free 2004.5 MB)
+2025-08-11 03:35:24 INFO  MapOutputTrackerWorker:54 - Don't have map outputs for shuffle 2, fetching them
+2025-08-11 03:35:24 INFO  MapOutputTrackerWorker:54 - Don't have map outputs for shuffle 2, fetching them
+2025-08-11 03:35:24 INFO  MapOutputTrackerWorker:54 - Doing the fetch; tracker endpoint = NettyRpcEndpointRef(spark://MapOutputTracker@jupyter-notebook:36203)
+2025-08-11 03:35:24 INFO  MapOutputTrackerWorker:54 - Got the output locations
+2025-08-11 03:35:24 INFO  ShuffleBlockFetcherIterator:54 - Getting 0 non-empty blocks out of 1 blocks
+2025-08-11 03:35:24 INFO  ShuffleBlockFetcherIterator:54 - Getting 0 non-empty blocks out of 1 blocks
+2025-08-11 03:35:24 INFO  ShuffleBlockFetcherIterator:54 - Started 0 remote fetches in 16 ms
+2025-08-11 03:35:24 INFO  ShuffleBlockFetcherIterator:54 - Started 0 remote fetches in 16 ms
+2025-08-11 03:35:24 INFO  CodeGenerator:54 - Code generated in 233.604458 ms
+2025-08-11 03:35:24 INFO  CodeGenerator:54 - Code generated in 32.965292 ms
+2025-08-11 03:35:24 INFO  CodeGenerator:54 - Code generated in 56.959042 ms
+2025-08-11 03:35:25 INFO  Executor:54 - Finished task 24.0 in stage 6.0 (TID 8). 3385 bytes result sent to driver
+2025-08-11 03:35:25 INFO  Executor:54 - Finished task 25.0 in stage 6.0 (TID 9). 3342 bytes result sent to driver
+2025-08-11 03:35:25 INFO  CoarseGrainedExecutorBackend:54 - Got assigned task 30
+2025-08-11 03:35:25 INFO  Executor:54 - Running task 27.0 in stage 6.0 (TID 30)
+2025-08-11 03:35:25 INFO  ShuffleBlockFetcherIterator:54 - Getting 0 non-empty blocks out of 1 blocks
+2025-08-11 03:35:25 INFO  ShuffleBlockFetcherIterator:54 - Started 0 remote fetches in 1 ms
+2025-08-11 03:35:25 INFO  CoarseGrainedExecutorBackend:54 - Got assigned task 33
+2025-08-11 03:35:25 INFO  Executor:54 - Running task 42.0 in stage 6.0 (TID 33)
+2025-08-11 03:35:25 INFO  ShuffleBlockFetcherIterator:54 - Getting 0 non-empty blocks out of 1 blocks
+2025-08-11 03:35:25 INFO  ShuffleBlockFetcherIterator:54 - Started 0 remote fetches in 3 ms
+2025-08-11 03:35:25 INFO  Executor:54 - Finished task 27.0 in stage 6.0 (TID 30). 3385 bytes result sent to driver
+2025-08-11 03:35:25 INFO  Executor:54 - Finished task 42.0 in stage 6.0 (TID 33). 3342 bytes result sent to driver
+2025-08-11 03:35:25 INFO  CoarseGrainedExecutorBackend:54 - Got assigned task 36
+2025-08-11 03:35:25 INFO  Executor:54 - Running task 52.0 in stage 6.0 (TID 36)
+2025-08-11 03:35:25 INFO  CoarseGrainedExecutorBackend:54 - Got assigned task 38
+2025-08-11 03:35:25 INFO  Executor:54 - Running task 55.0 in stage 6.0 (TID 38)
+2025-08-11 03:35:25 INFO  ShuffleBlockFetcherIterator:54 - Getting 0 non-empty blocks out of 1 blocks
+2025-08-11 03:35:25 INFO  ShuffleBlockFetcherIterator:54 - Started 0 remote fetches in 3 ms
+2025-08-11 03:35:25 INFO  ShuffleBlockFetcherIterator:54 - Getting 0 non-empty blocks out of 1 blocks
+2025-08-11 03:35:25 INFO  ShuffleBlockFetcherIterator:54 - Started 0 remote fetches in 1 ms
+2025-08-11 03:35:25 INFO  Executor:54 - Finished task 52.0 in stage 6.0 (TID 36). 3342 bytes result sent to driver
+2025-08-11 03:35:25 INFO  Executor:54 - Finished task 55.0 in stage 6.0 (TID 38). 3342 bytes result sent to driver
+2025-08-11 03:35:25 INFO  CoarseGrainedExecutorBackend:54 - Got assigned task 42
+2025-08-11 03:35:25 INFO  Executor:54 - Running task 60.0 in stage 6.0 (TID 42)
+2025-08-11 03:35:25 INFO  ShuffleBlockFetcherIterator:54 - Getting 0 non-empty blocks out of 1 blocks
+2025-08-11 03:35:25 INFO  ShuffleBlockFetcherIterator:54 - Started 0 remote fetches in 0 ms
+2025-08-11 03:35:25 INFO  CoarseGrainedExecutorBackend:54 - Got assigned task 43
+2025-08-11 03:35:25 INFO  Executor:54 - Running task 66.0 in stage 6.0 (TID 43)
+2025-08-11 03:35:25 INFO  Executor:54 - Finished task 60.0 in stage 6.0 (TID 42). 3342 bytes result sent to driver
+2025-08-11 03:35:25 INFO  ShuffleBlockFetcherIterator:54 - Getting 0 non-empty blocks out of 1 blocks
+2025-08-11 03:35:25 INFO  ShuffleBlockFetcherIterator:54 - Started 0 remote fetches in 1 ms
+2025-08-11 03:35:25 INFO  CoarseGrainedExecutorBackend:54 - Got assigned task 46
+2025-08-11 03:35:25 INFO  Executor:54 - Running task 69.0 in stage 6.0 (TID 46)
+2025-08-11 03:35:25 INFO  Executor:54 - Finished task 66.0 in stage 6.0 (TID 43). 3342 bytes result sent to driver
+2025-08-11 03:35:25 INFO  CoarseGrainedExecutorBackend:54 - Got assigned task 47
+2025-08-11 03:35:25 INFO  Executor:54 - Running task 72.0 in stage 6.0 (TID 47)
+2025-08-11 03:35:25 INFO  ShuffleBlockFetcherIterator:54 - Getting 0 non-empty blocks out of 1 blocks
+2025-08-11 03:35:25 INFO  ShuffleBlockFetcherIterator:54 - Started 0 remote fetches in 0 ms
+2025-08-11 03:35:25 INFO  ShuffleBlockFetcherIterator:54 - Getting 0 non-empty blocks out of 1 blocks
+2025-08-11 03:35:25 INFO  ShuffleBlockFetcherIterator:54 - Started 0 remote fetches in 2 ms
+2025-08-11 03:35:25 INFO  Executor:54 - Finished task 69.0 in stage 6.0 (TID 46). 3385 bytes result sent to driver
+2025-08-11 03:35:25 INFO  Executor:54 - Finished task 72.0 in stage 6.0 (TID 47). 3342 bytes result sent to driver
+2025-08-11 03:35:25 INFO  CoarseGrainedExecutorBackend:54 - Got assigned task 52
+2025-08-11 03:35:25 INFO  Executor:54 - Running task 76.0 in stage 6.0 (TID 52)
+2025-08-11 03:35:25 INFO  ShuffleBlockFetcherIterator:54 - Getting 0 non-empty blocks out of 1 blocks
+2025-08-11 03:35:25 INFO  ShuffleBlockFetcherIterator:54 - Started 0 remote fetches in 0 ms
+2025-08-11 03:35:25 INFO  CoarseGrainedExecutorBackend:54 - Got assigned task 53
+2025-08-11 03:35:25 INFO  Executor:54 - Running task 80.0 in stage 6.0 (TID 53)
+2025-08-11 03:35:25 INFO  ShuffleBlockFetcherIterator:54 - Getting 0 non-empty blocks out of 1 blocks
+2025-08-11 03:35:25 INFO  ShuffleBlockFetcherIterator:54 - Started 0 remote fetches in 0 ms
+2025-08-11 03:35:25 INFO  Executor:54 - Finished task 80.0 in stage 6.0 (TID 53). 3385 bytes result sent to driver
+2025-08-11 03:35:25 INFO  Executor:54 - Finished task 76.0 in stage 6.0 (TID 52). 3428 bytes result sent to driver
+2025-08-11 03:35:25 INFO  CoarseGrainedExecutorBackend:54 - Got assigned task 59
+2025-08-11 03:35:25 INFO  CoarseGrainedExecutorBackend:54 - Got assigned task 60
+2025-08-11 03:35:25 INFO  Executor:54 - Running task 83.0 in stage 6.0 (TID 59)
+2025-08-11 03:35:25 INFO  Executor:54 - Running task 91.0 in stage 6.0 (TID 60)
+2025-08-11 03:35:25 INFO  ShuffleBlockFetcherIterator:54 - Getting 0 non-empty blocks out of 1 blocks
+2025-08-11 03:35:25 INFO  ShuffleBlockFetcherIterator:54 - Getting 0 non-empty blocks out of 1 blocks
+2025-08-11 03:35:25 INFO  ShuffleBlockFetcherIterator:54 - Started 0 remote fetches in 3 ms
+2025-08-11 03:35:25 INFO  ShuffleBlockFetcherIterator:54 - Started 0 remote fetches in 3 ms
+2025-08-11 03:35:25 INFO  Executor:54 - Finished task 91.0 in stage 6.0 (TID 60). 3342 bytes result sent to driver
+2025-08-11 03:35:25 INFO  Executor:54 - Finished task 83.0 in stage 6.0 (TID 59). 3342 bytes result sent to driver
+2025-08-11 03:35:25 INFO  CoarseGrainedExecutorBackend:54 - Got assigned task 65
+2025-08-11 03:35:25 INFO  Executor:54 - Running task 106.0 in stage 6.0 (TID 65)
+2025-08-11 03:35:25 INFO  CoarseGrainedExecutorBackend:54 - Got assigned task 66
+2025-08-11 03:35:25 INFO  Executor:54 - Running task 109.0 in stage 6.0 (TID 66)
+2025-08-11 03:35:25 INFO  ShuffleBlockFetcherIterator:54 - Getting 0 non-empty blocks out of 1 blocks
+2025-08-11 03:35:25 INFO  ShuffleBlockFetcherIterator:54 - Started 0 remote fetches in 1 ms
+2025-08-11 03:35:25 INFO  ShuffleBlockFetcherIterator:54 - Getting 0 non-empty blocks out of 1 blocks
+2025-08-11 03:35:25 INFO  ShuffleBlockFetcherIterator:54 - Started 0 remote fetches in 0 ms
+2025-08-11 03:35:25 INFO  Executor:54 - Finished task 106.0 in stage 6.0 (TID 65). 3342 bytes result sent to driver
+2025-08-11 03:35:25 INFO  Executor:54 - Finished task 109.0 in stage 6.0 (TID 66). 3342 bytes result sent to driver
+2025-08-11 03:35:25 INFO  CoarseGrainedExecutorBackend:54 - Got assigned task 69
+2025-08-11 03:35:25 INFO  Executor:54 - Running task 111.0 in stage 6.0 (TID 69)
+2025-08-11 03:35:25 INFO  ShuffleBlockFetcherIterator:54 - Getting 0 non-empty blocks out of 1 blocks
+2025-08-11 03:35:25 INFO  ShuffleBlockFetcherIterator:54 - Started 0 remote fetches in 0 ms
+2025-08-11 03:35:25 INFO  CoarseGrainedExecutorBackend:54 - Got assigned task 70
+2025-08-11 03:35:25 INFO  Executor:54 - Running task 112.0 in stage 6.0 (TID 70)
+2025-08-11 03:35:25 INFO  ShuffleBlockFetcherIterator:54 - Getting 0 non-empty blocks out of 1 blocks
+2025-08-11 03:35:25 INFO  ShuffleBlockFetcherIterator:54 - Started 0 remote fetches in 1 ms
+2025-08-11 03:35:25 INFO  Executor:54 - Finished task 111.0 in stage 6.0 (TID 69). 3342 bytes result sent to driver
+2025-08-11 03:35:25 INFO  CoarseGrainedExecutorBackend:54 - Got assigned task 73
+2025-08-11 03:35:25 INFO  Executor:54 - Running task 118.0 in stage 6.0 (TID 73)
+2025-08-11 03:35:25 INFO  ShuffleBlockFetcherIterator:54 - Getting 0 non-empty blocks out of 1 blocks
+2025-08-11 03:35:25 INFO  ShuffleBlockFetcherIterator:54 - Started 0 remote fetches in 0 ms
+2025-08-11 03:35:25 INFO  Executor:54 - Finished task 112.0 in stage 6.0 (TID 70). 3342 bytes result sent to driver
+2025-08-11 03:35:25 INFO  Executor:54 - Finished task 118.0 in stage 6.0 (TID 73). 3342 bytes result sent to driver
+2025-08-11 03:35:25 INFO  CoarseGrainedExecutorBackend:54 - Got assigned task 75
+2025-08-11 03:35:25 INFO  Executor:54 - Running task 121.0 in stage 6.0 (TID 75)
+2025-08-11 03:35:25 INFO  ShuffleBlockFetcherIterator:54 - Getting 0 non-empty blocks out of 1 blocks
+2025-08-11 03:35:25 INFO  ShuffleBlockFetcherIterator:54 - Started 0 remote fetches in 0 ms
+2025-08-11 03:35:25 INFO  CoarseGrainedExecutorBackend:54 - Got assigned task 77
+2025-08-11 03:35:25 INFO  Executor:54 - Running task 133.0 in stage 6.0 (TID 77)
+2025-08-11 03:35:25 INFO  ShuffleBlockFetcherIterator:54 - Getting 0 non-empty blocks out of 1 blocks
+2025-08-11 03:35:25 INFO  ShuffleBlockFetcherIterator:54 - Started 0 remote fetches in 0 ms
+2025-08-11 03:35:25 INFO  Executor:54 - Finished task 121.0 in stage 6.0 (TID 75). 3342 bytes result sent to driver
+2025-08-11 03:35:25 INFO  CoarseGrainedExecutorBackend:54 - Got assigned task 79
+2025-08-11 03:35:25 INFO  Executor:54 - Running task 147.0 in stage 6.0 (TID 79)
+2025-08-11 03:35:25 INFO  Executor:54 - Finished task 133.0 in stage 6.0 (TID 77). 3342 bytes result sent to driver
+2025-08-11 03:35:25 INFO  ShuffleBlockFetcherIterator:54 - Getting 0 non-empty blocks out of 1 blocks
+2025-08-11 03:35:25 INFO  ShuffleBlockFetcherIterator:54 - Started 0 remote fetches in 1 ms
+2025-08-11 03:35:25 INFO  CoarseGrainedExecutorBackend:54 - Got assigned task 81
+2025-08-11 03:35:25 INFO  Executor:54 - Running task 152.0 in stage 6.0 (TID 81)
+2025-08-11 03:35:26 INFO  ShuffleBlockFetcherIterator:54 - Getting 0 non-empty blocks out of 1 blocks
+2025-08-11 03:35:26 INFO  ShuffleBlockFetcherIterator:54 - Started 0 remote fetches in 1 ms
+2025-08-11 03:35:26 INFO  Executor:54 - Finished task 147.0 in stage 6.0 (TID 79). 3342 bytes result sent to driver
+2025-08-11 03:35:26 INFO  Executor:54 - Finished task 152.0 in stage 6.0 (TID 81). 3342 bytes result sent to driver
+2025-08-11 03:35:26 INFO  CoarseGrainedExecutorBackend:54 - Got assigned task 82
+2025-08-11 03:35:26 INFO  CoarseGrainedExecutorBackend:54 - Got assigned task 83
+2025-08-11 03:35:26 INFO  Executor:54 - Running task 155.0 in stage 6.0 (TID 82)
+2025-08-11 03:35:26 INFO  Executor:54 - Running task 158.0 in stage 6.0 (TID 83)
+2025-08-11 03:35:26 INFO  ShuffleBlockFetcherIterator:54 - Getting 0 non-empty blocks out of 1 blocks
+2025-08-11 03:35:26 INFO  ShuffleBlockFetcherIterator:54 - Started 0 remote fetches in 0 ms
+2025-08-11 03:35:26 INFO  ShuffleBlockFetcherIterator:54 - Getting 0 non-empty blocks out of 1 blocks
+2025-08-11 03:35:26 INFO  ShuffleBlockFetcherIterator:54 - Started 0 remote fetches in 3 ms
+2025-08-11 03:35:26 INFO  Executor:54 - Finished task 155.0 in stage 6.0 (TID 82). 3342 bytes result sent to driver
+2025-08-11 03:35:26 INFO  Executor:54 - Finished task 158.0 in stage 6.0 (TID 83). 3342 bytes result sent to driver
+2025-08-11 03:35:26 INFO  CoarseGrainedExecutorBackend:54 - Got assigned task 87
+2025-08-11 03:35:26 INFO  Executor:54 - Running task 174.0 in stage 6.0 (TID 87)
+2025-08-11 03:35:26 INFO  ShuffleBlockFetcherIterator:54 - Getting 0 non-empty blocks out of 1 blocks
+2025-08-11 03:35:26 INFO  ShuffleBlockFetcherIterator:54 - Started 0 remote fetches in 1 ms
+2025-08-11 03:35:26 INFO  Executor:54 - Finished task 174.0 in stage 6.0 (TID 87). 3342 bytes result sent to driver
+2025-08-11 03:35:26 INFO  CoarseGrainedExecutorBackend:54 - Got assigned task 88
+2025-08-11 03:35:26 INFO  Executor:54 - Running task 183.0 in stage 6.0 (TID 88)
+2025-08-11 03:35:26 INFO  ShuffleBlockFetcherIterator:54 - Getting 0 non-empty blocks out of 1 blocks
+2025-08-11 03:35:26 INFO  ShuffleBlockFetcherIterator:54 - Started 0 remote fetches in 0 ms
+2025-08-11 03:35:26 INFO  CoarseGrainedExecutorBackend:54 - Got assigned task 90
+2025-08-11 03:35:26 INFO  Executor:54 - Running task 187.0 in stage 6.0 (TID 90)
+2025-08-11 03:35:26 INFO  ShuffleBlockFetcherIterator:54 - Getting 0 non-empty blocks out of 1 blocks
+2025-08-11 03:35:26 INFO  ShuffleBlockFetcherIterator:54 - Started 0 remote fetches in 0 ms
+2025-08-11 03:35:26 INFO  Executor:54 - Finished task 183.0 in stage 6.0 (TID 88). 3385 bytes result sent to driver
+2025-08-11 03:35:26 INFO  Executor:54 - Finished task 187.0 in stage 6.0 (TID 90). 3385 bytes result sent to driver
+2025-08-11 03:35:31 INFO  CoarseGrainedExecutorBackend:54 - Driver commanded a shutdown
+2025-08-11 03:35:31 ERROR CoarseGrainedExecutorBackend:43 - RECEIVED SIGNAL TERM
+utdown

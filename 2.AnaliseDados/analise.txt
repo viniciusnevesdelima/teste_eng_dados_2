@@ -1,0 +1,9 @@
+Top 5 clients by number of distinct updates:
+396: 5
+479: 5
+878: 5
+855: 4
+93: 3
+
+Average age of customers (years):
+49.75

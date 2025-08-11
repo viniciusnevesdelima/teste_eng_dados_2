@@ -1,0 +1,109 @@
+###################################################################################
+# PROJETO: Arquitetura de Data Lake para Ingestão de Clientes via CDC
+###################################################################################
+
+## 1. COMPONENTES E FLUXO DE DADOS
+
+O fluxo de dados segue as etapas da arquitetura Medalhão, desde a captura bruta até a entrega de dados prontos para o consumo.
+
+----------------------------------------------------
+### 2.1. Fonte de Dados: Banco MySQL
+----------------------------------------------------
+- **Descrição:** O banco de dados transacional (OLTP) que contém as tabelas de cadastro de clientes.
+- **Requisito:** Para que o CDC funcione, o `binary logging` (binlog) do MySQL deve estar habilitado. O formato do binlog deve ser `ROW`.
+
+----------------------------------------------------
+### 2.2. Ingestão e Camada Bronze (Dados Brutos)
+----------------------------------------------------
+- **Tecnologia Principal:** AWS Database Migration Service (DMS).
+- **Processo:**
+    1.  Uma tarefa de replicação do AWS DMS é configurada para se conectar ao banco MySQL.
+    2.  O DMS realiza uma carga inicial completa (Full Load) dos dados da tabela de clientes.
+    3.  Após a carga inicial, o DMS entra em modo de replicação contínua (CDC), lendo o binlog do MySQL e capturando todas as alterações (INSERT, UPDATE, DELETE) subsequentemente.
+    4.  Cada alteração capturada é escrita como um novo arquivo no Amazon S3.
+- **Destino (Camada Bronze):** Um bucket S3.
+- **Propósito da Camada Bronze:**
+    - Armazenar uma cópia fiel e imutável dos dados capturados da fonte.
+    - É o "single source of truth" bruto, permitindo reprocessamentos futuros sem a necessidade de acessar novamente o banco de origem.
+- **Formato dos Dados:** Parquet (ou CSV), contendo os dados da linha e metadados adicionais inseridos pelo DMS, como o tipo de operação (`Op` = 'I', 'U', 'D') e o timestamp da alteração.
+- **Estrutura no S3 (Exemplo):** `s3://datalake-bucket/bronze/cadastro_clientes/tabela_clientes/load_date=YYYY-MM-DD/`
+
+----------------------------------------------------
+### 2.3. Processamento e Camada Silver (Dados Limpos e Consolidados)
+----------------------------------------------------
+- **Tecnologias Principais:** AWS Glue (para ETL), Amazon S3 Events, AWS Lambda.
+- **Processo:**
+    1.  **Gatilho (Trigger):** A chegada de novos arquivos na camada Bronze (via DMS) gera um evento no S3 (S3 Event Notification).
+    2.  **Orquestração:** O evento do S3 aciona uma função AWS Lambda, que por sua vez inicia um Job do AWS Glue.
+    3.  **Transformação (Job do AWS Glue):** O script Spark no Glue executa a lógica de consolidação do CDC:
+        a. Lê os dados incrementais da camada Bronze.
+        b. Lê a tabela consolidada já existente na camada Silver.
+        c. Combina os dados e, usando uma função de janela (Window Function) sobre a chave primária do cliente e o timestamp da alteração, identifica a versão mais recente de cada registro.
+        d. Aplica as operações de DELETE, removendo os registros marcados com `Op` = 'D'.
+        e. Realiza a limpeza de dados (ex: ajuste de tipos, padronização de campos, tratamento de nulos).
+        f. Sobrescreve a tabela na camada Silver com o estado mais atual e consolidado dos dados.
+- **Destino (Camada Silver):** Outro prefixo no bucket S3.
+- **Propósito da Camada Silver:**
+    - Manter uma visão consolidada e atualizada dos dados.
+    - Representa o estado "agora" da tabela de origem.
+    - Dados limpos, validados e prontos para serem consumidos por diferentes áreas.
+- **Formato dos Dados:** Apache Parquet, otimizado para consultas analíticas.
+- **Estrutura no S3 (Exemplo):** `s3://seu-datalake-bucket/silver/cadastro_clientes/tabela_clientes/`
+
+----------------------------------------------------
+### 2.4. Processamento e Camada Gold (Dados Agregados e de Negócio)
+----------------------------------------------------
+- **Tecnologia Principal:** AWS Glue.
+- **Processo:**
+    1.  **Gatilho (Trigger):** Jobs do AWS Glue podem ser agendados (ex: diariamente via Amazon EventBridge) ou acionados após a conclusão bem-sucedida do job da camada Silver.
+    2.  **Transformação (Job do AWS Glue):**
+        a. Lê as tabelas limpas da camada Silver.
+        b. Aplica regras de negócio complexas, agregações e enriquecimentos.
+        c. Cria modelos de dados otimizados para consumo (Data Marts ou tabelas dimensionais).
+        d. **Exemplos:** Criar uma `dim_cliente` com idade calculada, endereço separado em múltiplos campos, dados de PII (Informações Pessoais Identificáveis) mascarados ou tokenizados para consumo seguro.
+- **Destino (Camada Gold):** Outro prefixo no bucket S3.
+- **Propósito da Camada Gold:**
+    - Fornecer dados prontos para análise de negócio (BI), relatórios e Machine Learning.
+    - As tabelas são altamente curadas, documentadas e otimizadas para performance de leitura.
+- **Formato dos Dados:** Apache Parquet.
+- **Estrutura no S3 (Exemplo):** `s3://seu-datalake-bucket/gold/marts/dim_cliente/`
+
+----------------------------------------------------
+### 3. GOVERNANÇA DE DADOS E CONTROLE DE ACESSO
+----------------------------------------------------
+A governança é um pilar central desta arquitetura, garantindo que apenas usuários autorizados acessem os dados corretos.
+
+- **Tecnologias Principais:** AWS Lake Formation, AWS Glue Data Catalog, AWS IAM (Identity and Access Management).
+- **Processo de Configuração:**
+    1.  **Catálogo de Dados:** O AWS Glue Crawler é executado sobre as camadas Bronze, Silver e Gold, inferindo os esquemas e populando o AWS Glue Data Catalog com metadados sobre as tabelas.
+    2.  **Central de Permissões:** O bucket S3 do Data Lake é registrado no AWS Lake Formation, que passa a gerenciar todas as permissões de acesso aos dados.
+    3.  **Definição de Acesso:** No Lake Formation, o administrador de dados concede permissões a usuários ou papéis (Roles) do IAM. As permissões são granulares e podem ser definidas a nível de:
+        - Banco de Dados
+        - Tabela
+        - **Coluna (essencial para proteger dados sensíveis como CPF, email, etc.)**
+        - Linha (usando filtros de dados)
+
+- **Fluxo de Acesso do Usuário:**
+    1.  Um analista de dados, através de seu usuário IAM, tenta fazer uma consulta.
+    2.  A ferramenta de consulta (ex: Amazon Athena) envia a requisição de acesso.
+    3.  O Lake Formation intercepta a requisição, verifica as permissões do usuário para aquela tabela/coluna específica e, se autorizado, entrega os dados. Caso contrário, o acesso é negado.
+
+----------------------------------------------------
+### 4. CAMADA DE CONSULTA E CONSUMO
+----------------------------------------------------
+- **Tecnologia Principal:** Amazon Athena.
+- **Descrição:** Athena é um serviço de consulta interativo e serverless que permite analisar dados no S3 usando SQL padrão. Ele se integra nativamente com o Glue Data Catalog e respeita as permissões do Lake Formation.
+- **Casos de Uso:**
+    - Analistas de negócio realizando consultas ad-hoc.
+    - Conexão com ferramentas de BI como Amazon QuickSight, Tableau ou Power BI para criar dashboards.
+    - Cientistas de dados explorando os dados para projetos de Machine Learning.
+
+## 5. RESUMO DAS TECNOLOGIAS UTILIZADAS
+
+- **Ingestão CDC:** AWS DMS
+- **Armazenamento (Data Lake):** Amazon S3
+- **Processamento ETL/ELT:** AWS Glue
+- **Orquestração:** AWS Lambda, Amazon EventBridge
+- **Catálogo de Dados:** AWS Glue Data Catalog
+- **Governança e Segurança:** AWS Lake Formation, AWS IAM
+- **Consulta e Análise:** Amazon Athena
